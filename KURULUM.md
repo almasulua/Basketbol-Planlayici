@@ -1,6 +1,6 @@
 # Basketbol Planlayıcı — Kurulum (Cloudflare, ücretsiz)
 
-Kod, `hali-saha-planlayici` deposundaki **`basketbol` dalındadır** (halı saha dallarından bağımsız bir geçmiştir; istersen ileride kendi deposuna taşınabilir).
+Kod bu depoda (`main` dalı) durur; halı saha uygulamasından bağımsızdır.
 
 Halı saha uygulamasının basketbol sürümüdür; aynı şekilde kurulur ve kullanılır. **Halı saha sitesinden tamamen ayrıdır**: ayrı veritabanı, ayrı adres, ayrı kullanıcılar.
 
@@ -15,7 +15,7 @@ Halı saha uygulamasının basketbol sürümüdür; aynı şekilde kurulur ve ku
 ## Kurulum adımları
 1. Cloudflare panelinde yeni D1 veritabanı aç: ad `basketbol`. Console'a **`web/schema-konsol.sql`** içeriğini (yorum satırı içermeyen sürüm; `schema.sql` konsolda "No SQL statements detected" hatası verir) yapıştırıp çalıştır, veritabanı ID'sini kopyala.
 2. `web/wrangler.toml` içindeki D1 veritabanı ID'si (`916c03d0-…`) `wrangler.toml` içine işlendi.
-3. Workers & Pages → Create → Import a repository ile `almasulua/hali-saha-planlayici` deposunu bağla (halı saha için ayrı bir Worker olarak). **Production branch: `basketbol`**, **Root directory: `web`**, deploy komutu `npx wrangler deploy`. Worker adı `basketbol-planlayici` olmalı. Adres: `https://basketbol-planlayici.<hesabın>.workers.dev`.
+3. Workers & Pages → Create → Import a repository ile `almasulua/Basketbol-Planlayici` deposunu bağla. **Production branch: `main`**, **Root directory: `web`**, deploy komutu `npx wrangler deploy`. Worker adı `basketbol-planlayici` olmalı. Adres: `https://basketbol-planlayici.<hesabın>.workers.dev`.
 4. Worker → Settings → Variables and Secrets: `ADMIN_PASSWORD` (Secret) ekle. `/app.html` adresinde `almasulua@gmail.com` ve bu şifreyle gir.
 5. Yönetim → Kullanıcılar'dan takım arkadaşlarını ekle, oyuncularla eşleştir.
 6. Bildirimler isteğe bağlı: `cd web && node dev/gen-vapid.js` ile anahtar üret, `VAPID_PUBLIC` (Text) ve `VAPID_PRIVATE` (Secret) olarak ekle.
