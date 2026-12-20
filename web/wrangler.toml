@@ -12,7 +12,7 @@ run_worker_first = ["/api/*"]
 [[d1_databases]]
 binding = "DB"
 database_name = "basketbol"
-database_id = "BURAYA-D1-DATABASE-ID-YAZ"
+database_id = "916c03d0-2a46-465f-ab77-a7ef249ff7f2"
 
 [vars]
 ADMIN_USERNAME = "almasulua@gmail.com"
