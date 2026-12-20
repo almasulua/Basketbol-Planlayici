@@ -13,7 +13,7 @@ Halı saha uygulamasının basketbol sürümüdür; aynı şekilde kurulur ve ku
 - Varsayılan maç günü Perşembe 19:00–20:00; **Yönetim → Maç bilgisi**'nden değiştir.
 
 ## Kurulum adımları
-1. Cloudflare panelinde yeni D1 veritabanı aç: ad `basketbol`. Console'a `web/schema.sql` içeriğini yapıştırıp çalıştır, veritabanı ID'sini kopyala.
+1. Cloudflare panelinde yeni D1 veritabanı aç: ad `basketbol`. Console'a **`web/schema-konsol.sql`** içeriğini (yorum satırı içermeyen sürüm; `schema.sql` konsolda "No SQL statements detected" hatası verir) yapıştırıp çalıştır, veritabanı ID'sini kopyala.
 2. `web/wrangler.toml` içindeki `BURAYA-D1-DATABASE-ID-YAZ` yerine bu ID'yi yaz.
 3. Workers & Pages → Create → Import a repository ile `almasulua/hali-saha-planlayici` deposunu bağla (halı saha için ayrı bir Worker olarak). **Production branch: `basketbol`**, **Root directory: `web`**, deploy komutu `npx wrangler deploy`. Worker adı `basketbol-planlayici` olmalı. Adres: `https://basketbol-planlayici.<hesabın>.workers.dev`.
 4. Worker → Settings → Variables and Secrets: `ADMIN_PASSWORD` (Secret) ekle. `/app.html` adresinde `almasulua@gmail.com` ve bu şifreyle gir.
