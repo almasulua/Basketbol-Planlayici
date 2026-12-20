@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1635">
+<meta name="description" content="Basketbol takımının yönetici onaylı haftalık kadrosu ve sezon sıralaması.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Basketbol">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Haftanın Kadrosu</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#0b1635;color:#fff;font-family:system-ui,'Segoe UI',Roboto,Arial,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 12px calc(20px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.top h1{font-size:18px;margin:0;flex:1;min-width:140px}
+select,button,a.btn{font:inherit;font-size:14px;min-height:44px;padding:9px 13px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;text-decoration:none;cursor:pointer}
+select option{color:#000}
+button.pri,a.pri{background:#2563eb;border-color:#2563eb}
+#stage svg{width:100%;height:auto;display:block;border-radius:12px;background:#000}
+.info{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:10px 14px;margin-bottom:10px}
+.info b{font-size:15px}.info a{color:#8ab4ff}.cd{font-weight:700;color:#7dd87d}
+.tabs2{display:flex;gap:6px;margin-bottom:10px}.tabs2 button.on{background:#2563eb;border-color:#2563eb}
+table.rk{border-collapse:collapse;width:100%;font-size:14px}.rk th,.rk td{padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.12);text-align:center;white-space:nowrap}.rk th{font-size:12px;opacity:.75;cursor:pointer}.rk td:nth-child(2){text-align:left}.rkw{overflow:auto;border:1px solid rgba(255,255,255,.15);border-radius:12px}
+.kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:10px}.kg div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:10px;text-align:center}.kg small{opacity:.7;display:block}
+.msg{padding:40px 10px;text-align:center;opacity:.8}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.foot{margin-top:16px;font-size:12px;opacity:.6;text-align:center}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;border:1px solid #444;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:.2s}
+#toast.on{opacity:1}
+:focus-visible{outline:3px solid #8ab4ff;outline-offset:2px}
+.foot{opacity:.75}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1 id="gname">Haftanın Kadrosu</h1>
+    <select id="weekSel" aria-label="Hafta" hidden></select>
+    <a class="btn" id="loginLink" href="app.html">Giriş</a>
+  </div>
+  <div class="tabs2" role="group" aria-label="Görünüm"><button id="tKadro" class="on" aria-pressed="true">Kadro</button><button id="tSira" aria-pressed="false">Sıralama</button></div>
+  <div class="info" id="info" hidden></div>
+  <div id="stage"><div class="msg">Yükleniyor…</div></div>
+  <div id="motmBox"></div>
+  <div class="bar" id="bar" hidden>
+    <button class="pri" id="shareBtn">Paylaş (resim)</button>
+    <button id="waBtn">WhatsApp'a gönder</button>
+    <button id="linkBtn">Bağlantıyı kopyala</button>
+  </div>
+  <div id="sira" hidden></div>
+  <div class="msg" id="offNote" role="status" hidden style="padding:8px 10px;margin-bottom:10px;border:1px solid rgba(255,255,255,.25);border-radius:12px">📴 Bağlantı yok ya da çok yavaş — en son kaydedilen kadro gösteriliyor.</div>
+  <div class="foot">Bu sayfa herkese açıktır ve yalnızca yönetici onaylı kadroyu gösterir. · <a href="gizlilik.html" style="color:inherit">Gizlilik</a></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="js/pwa.js"></script>
+<script src="pitch.js"></script>
+<script src="stats.js"></script>
+<script src="public.js"></script>
+</body>
+</html>

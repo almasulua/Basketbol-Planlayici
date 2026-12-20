@@ -1,0 +1,30 @@
+{
+  "id": "/app.html",
+  "name": "Basketbol Planlayıcı",
+  "short_name": "Basketbol",
+  "description": "Arkadaş grubun için basketbol kadrosu: katılım anketi, dengeli takımlar, maç sonu puanlama, istatistik ve bildirimler.",
+  "start_url": "/app.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b1635",
+  "theme_color": "#c2410c",
+  "lang": "tr",
+  "dir": "ltr",
+  "categories": ["sports", "utilities"],
+  "prefer_related_applications": false,
+  "launch_handler": { "client_mode": "navigate-existing" },
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    {"src": "/badge-96.png", "sizes": "96x96", "type": "image/png", "purpose": "monochrome"},
+    {"src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ],
+  "shortcuts": [
+    {"name": "Bu haftanın kadrosu", "short_name": "Kadro", "url": "/app.html#saha", "icons": [{"src": "/icon-96.png", "sizes": "96x96", "type": "image/png"}]},
+    {"name": "Maç sonu: puan ver", "short_name": "Puan ver", "url": "/app.html#puan", "icons": [{"src": "/icon-96.png", "sizes": "96x96", "type": "image/png"}]},
+    {"name": "Sezon sıralaması", "short_name": "Sıralama", "url": "/app.html#sira", "icons": [{"src": "/icon-96.png", "sizes": "96x96", "type": "image/png"}]},
+    {"name": "Herkese açık kadro sayfası", "short_name": "Paylaş", "url": "/", "icons": [{"src": "/icon-96.png", "sizes": "96x96", "type": "image/png"}]}
+  ]
+}

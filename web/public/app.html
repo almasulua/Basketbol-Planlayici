@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#c2410c">
+<meta name="description" content="Basketbol kadro planlayıcı: katılım anketi, dengeli takımlar, maç sonu puanlama ve istatistikler.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Basketbol">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="application-name" content="Basketbol">
+<meta name="format-detection" content="telephone=no">
+<title>Basketbol Planlayıcı</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="jcg"><path d="M10 6 L2 12 L7 20 L11 17 L11 36 L29 36 L29 17 L33 20 L38 12 L30 6 C27 9.5 13 9.5 10 6 Z"/></clipPath></defs></svg>
+<header class="top">
+  <div class="brand">🏀 <b>Basketbol</b></div>
+  <nav id="tabs" aria-label="Bölümler"></nav>
+  <div class="weekbar" id="weekbar"></div>
+  <button id="who" type="button" data-act="whoClick"></button>
+  <div id="sync" class="sync ok" role="status" aria-live="polite">☁ Kayıtlı</div>
+</header>
+<main id="app"></main>
+<div id="pop" class="pop" role="dialog" aria-label="Oyuncu seç" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="crop" class="modal" role="dialog" aria-modal="true" aria-label="Fotoğrafı yerleştir" hidden></div>
+<div id="login" class="modal login" role="dialog" aria-modal="true" aria-labelledby="lgTitle" hidden>
+  <div class="lgbox">
+    <h1 id="lgTitle">🏀 Basketbol</h1>
+    <div class="hint">Yönetici tarafından verilen kullanıcı adı ve şifreyle giriş yap.</div>
+    <input class="txt" id="lgUser" placeholder="Kullanıcı adı" aria-label="Kullanıcı adı" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
+    <input class="txt" id="lgPass" type="password" placeholder="Şifre" aria-label="Şifre" autocomplete="current-password">
+    <div id="loginErr" role="alert"></div>
+    <button class="btn pri" id="lgBtn">Giriş yap</button>
+    <div style="margin-top:4px;text-align:center"><a href="/">Sadece kadroyu görüntüle →</a> <a href="/gizlilik.html">Gizlilik</a></div>
+  </div>
+</div>
+<input type="file" id="photoFile" accept="image/*" hidden data-chg="photoFile">
+<input type="file" id="logoFile" accept="image/*" hidden data-chg="logoFile">
+<input type="file" id="impFile" accept=".json,application/json" hidden data-chg="importFile">
+<noscript>Bu uygulama için JavaScript gerekli.</noscript>
+<script src="js/pwa.js"></script>
+<script src="pitch.js"></script>
+<script src="stats.js"></script>
+<script src="js/core.js"></script>
+<script src="js/lineup.js"></script>
+<script src="js/view-saha.js"></script>
+<script src="js/view-stats.js"></script>
+<script src="js/view-admin.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

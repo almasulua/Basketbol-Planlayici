@@ -1,0 +1,16 @@
+node_modules/
+.wrangler/
+.dev.vars
+web/dev/*.db
+local/data/
+__pycache__/
+# Android paketi: imza anahtarı ve derleme çıktıları ASLA repoya girmez (bkz. UYGULAMA.md)
+*.keystore
+*.jks
+*.p12
+*.apk
+*.aab
+*.idsig
+uygulama/android/*
+!uygulama/android/twa-manifest.json
+!uygulama/android/OKU.md

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Basketbol Planlayıcı gizlilik politikası: hangi veriler tutulur, kim görür, nasıl silinir.">
+<title>Gizlilik Politikası · Basketbol Planlayıcı</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f7f4f1;--card:#fff;--ink:#221a15;--muted:#6b5d54;--line:#e6ddd5;--accent:#c2410c}
+@media (prefers-color-scheme:dark){:root{--bg:#101612;--card:#19221c;--ink:#e7efe9;--muted:#93a399;--line:#29362e;--accent:#3cbc72}}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 18px 48px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:28px 0 6px}
+p,li{margin:0 0 10px}ul{padding-left:22px;margin:0 0 10px}
+.muted{color:var(--muted);font-size:14px}
+a{color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}
+.tw{overflow-x:auto}
+.nav a{display:inline-block;min-height:44px;padding:10px 0;margin-right:18px;font-weight:600}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<div class="nav"><a href="/">← Kadro sayfası</a><a href="/app.html">Uygulama</a></div>
+<h1>Gizlilik Politikası</h1>
+<p class="muted">Basketbol Planlayıcı · Son güncelleme: 13 Kasım 2026</p>
+
+<p>Basketbol Planlayıcı, bir arkadaş grubunun haftalık basketbol maçını düzenlemesi için yapılmış, ücretsiz ve reklamsız bir uygulamadır. Ticari amacı yoktur. Bu sayfa, uygulamanın hangi bilgileri tuttuğunu, kimin gördüğünü ve nasıl sildirebileceğini anlatır.</p>
+
+<h2>Kısaca</h2>
+<ul>
+<li>Hesapları yalnızca grubun yöneticisi açar; uygulamaya dışarıdan kayıt olunamaz.</li>
+<li>Reklam, izleme (analitik) ya da üçüncü taraf çerezi <b>yoktur</b>. Verilerin satılmaz, kimseyle pazarlama amacıyla paylaşılmaz.</li>
+<li>Konum, rehber, mikrofon ya da cihazındaki dosyalara erişilmez. Fotoğraf yalnızca senin seçip yüklediğin tek bir profil fotoğrafıdır.</li>
+<li>Hesabının ve sana ait kayıtların silinmesini grubun yöneticisinden isteyebilirsin.</li>
+</ul>
+
+<h2>Tutulan veriler</h2>
+<div class="tw"><table>
+<thead><tr><th>Veri</th><th>Neden</th><th>Kim görür</th></tr></thead>
+<tbody>
+<tr><td>Kullanıcı adı, görünen ad, şifrenin geri çevrilemez özeti (PBKDF2)</td><td>Giriş yapabilmen için</td><td>Yönetici (şifre özetini kimse göremez)</td></tr>
+<tr><td>Oyuncu kaydı: ad, forma numarası, mevki, isteğe bağlı profil fotoğrafı ve profil bilgileri</td><td>Kadro ve istatistikler</td><td>Grup üyeleri. Yayınlanan kadrodaki ad, numara ve fotoğraf herkese açık kadro sayfasında görünür</td></tr>
+<tr><td>Katılım cevabın (geliyorum / gelmiyorum / belki, misafir sayısı)</td><td>Kadro kurmak, bekleme listesi</td><td>Grup üyeleri</td></tr>
+<tr><td>Verdiğin puanlar ve “haftanın oyuncusu” oyun</td><td>Ortalama puan ve dengeli takım</td><td>Tek tek oylarını yalnızca yönetici görebilir; üyeler ve herkese açık sayfa yalnızca sonuçları görür</td></tr>
+<tr><td>Maç sonuçları, sayı ve asistler</td><td>İstatistik ve sıralama</td><td>Grup üyeleri; sezon sıralaması herkese açık sayfada da yer alır</td></tr>
+<tr><td>Oturum çerezi (yalnızca giriş için, tek çerez)</td><td>Giriş yapmış kalman için</td><td>Kimse (sunucuda özeti tutulur)</td></tr>
+<tr><td>Son giriş ve son etkinlik zamanı; işlem kaydı (kim neyi yayınladı / sildi / değiştirdi)</td><td>Yanlışlıkları geri izleyebilmek</td><td>Yönetici. İşlem kaydı en çok 1 yıl tutulur</td></tr>
+<tr><td>Bildirim aboneliği (tarayıcının verdiği teknik adres ve anahtar)</td><td>Yalnızca bildirimleri açtıysan, sana bildirim göndermek için</td><td>Kimse. Bildirimi kapatınca silinir</td></tr>
+<tr><td>Hatalı giriş denemelerinde kullanıcı adı ve IP adresi</td><td>Şifre deneme saldırılarını sınırlamak</td><td>Kimse. 15 dakika sonra silinir</td></tr>
+</tbody>
+</table></div>
+<p class="muted">Cihazında yalnızca arayüz tercihlerin ve uygulamanın çevrimdışı açılabilmesi için dosyalarının bir kopyası saklanır.</p>
+
+<h2>Herkese açık sayfa</h2>
+<p>Ana sayfa (<a href="/">kadro sayfası</a>) giriş istemez ve yalnızca yöneticinin yayınladığı kadroyu, maç bilgisini, sonucu, sayı/asistleri, haftanın oyuncusunu ve sezon sıralamasını gösterir. Kullanıcı adları, tek tek verilen puanlar ve oylar, katılım cevapları ve taslak kadrolar bu sayfaya <b>gitmez</b>.</p>
+
+<h2>Veriler nerede durur</h2>
+<p>Uygulama ve veritabanı Cloudflare, Inc. altyapısında (Workers ve D1) çalışır; Cloudflare barındırma sağlayıcısı olarak isteklerin teknik kayıtlarını (IP adresi gibi) kendi politikasına göre işleyebilir. Bildirimler, kullandığın tarayıcının bildirim hizmeti (ör. Google ya da Apple) üzerinden iletilir; bildirim içeriği cihazına şifreli gönderilir. Başka hiçbir üçüncü tarafa veri gönderilmez. Bağlantının tamamı şifrelidir (HTTPS).</p>
+
+<h2>Ne kadar süre tutulur</h2>
+<p>Hesabın ve oyuncu kaydın, grupta kaldığın sürece tutulur. Hesabın silindiğinde oturumların, bildirim aboneliklerin, katılım cevapların ve verdiğin oylar silinir. Kesinleşmiş puan ortalamaları, maç sonuçları ve gol/asist kayıtları grubun ortak maç geçmişi olduğu için kalır; oyuncu kaydının da silinmesini istersen yönetici onu ayrıca siler.</p>
+
+<h2 id="silme">Hakların ve silme isteği</h2>
+<p>Şifreni, profil bilgilerini ve fotoğrafını uygulamadan kendin değiştirebilirsin. Hakkında tutulan verileri öğrenmek, düzelttirmek ya da <b>hesabını ve verilerini sildirmek</b> için grubun yöneticisine (seni gruba ekleyen kişiye) yazman yeterlidir; yönetici hesabı <i>Yönetim → Kullanıcılar → Sil</i> ile kaldırır. Türkiye’de 6698 sayılı Kişisel Verilerin Korunması Kanunu’nun (KVKK) 11. maddesindeki haklara sahipsin.</p>
+<!-- Play Store'a gönderilecekse: aşağıya bir iletişim e-postası ekle (bkz. UYGULAMA.md). -->
+
+<h2>Çocuklar</h2>
+<p>Uygulama çocuklara yönelik değildir; hesapları yönetici, tanıdığı kişiler için açar.</p>
+
+<h2>Değişiklikler</h2>
+<p>Bu politika değişirse bu sayfa güncellenir ve üstteki tarih yenilenir.</p>
+</main>
+</body>
+</html>

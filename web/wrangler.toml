@@ -1,0 +1,26 @@
+# Cloudflare Workers ayarı. KURULUM.md'deki adımlara göre database_id'yi doldur.
+name = "basketbol-planlayici"
+main = "src/worker.js"
+compatibility_date = "2025-06-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+# Sadece /api isteklerini Worker'a gönder, geri kalanı (sayfalar) doğrudan statik dosya olarak sun
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "basketbol"
+database_id = "BURAYA-D1-DATABASE-ID-YAZ"
+
+[vars]
+ADMIN_USERNAME = "almasulua@gmail.com"
+# Şifre kaydı için yavaşlatma sayısı (Cloudflare ücretsiz planda CPU sınırı sert; 1102 hatası alırsan düşür)
+PBKDF2_ITER = "50000"
+# İlk yönetici şifresi "ADMIN_PASSWORD" adlı GİZLİ DEĞİŞKEN olarak Cloudflare panelinden girilir (bu dosyaya YAZMA).
+
+# Bildirimler (Faz 9): her saat başı hatırlatma kontrolü
+[triggers]
+crons = ["0 * * * *"]
+# VAPID_PUBLIC (var) ve VAPID_PRIVATE (gizli değişken) için KURULUM.md'ye bak; anahtarları "node dev/gen-vapid.js" üretir.
